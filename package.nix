@@ -10,6 +10,7 @@
   wayland,
   xclip,
   wl-clipboard,
+  xdg-utils,
   source,
 }:
 
@@ -47,7 +48,7 @@ stdenv.mkDerivation {
   '';
 
   # Reading and writing the clipboard runs xclip on X11 and wl-copy/wl-paste
-  # on Wayland.
+  # on Wayland; the about tab shows its folders with xdg-open.
   postFixup = ''
     makeWrapper $out/opt/web-artisan-pro/web-artisan-pro $out/bin/web-artisan-pro \
       "''${gappsWrapperArgs[@]}" \
@@ -55,6 +56,7 @@ stdenv.mkDerivation {
         lib.makeBinPath [
           xclip
           wl-clipboard
+          xdg-utils
         ]
       }
   '';
